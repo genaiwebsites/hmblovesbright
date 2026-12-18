@@ -7,7 +7,6 @@ import { RedMark } from "./components/RedMark";
 import { Manifesto } from "./components/Manifesto";
 import { FrontPage } from "./components/FrontPage";
 import { Road } from "./components/Road";
-import { Film } from "./components/Film";
 import { Match } from "./components/Match";
 import { Haan } from "./components/Haan";
 import { Footer } from "./components/Footer";
@@ -29,7 +28,6 @@ export function App() {
         <Manifesto />
         <FrontPage />
         <Road />
-        <Film />
         <Match />
         <Haan />
       </main>

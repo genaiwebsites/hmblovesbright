@@ -4,7 +4,6 @@
 export const nav = [
   { href: "#front-page", label: "Front page" },
   { href: "#road", label: "Billboards" },
-  { href: "#film", label: "Television" },
   { href: "#match", label: "The match" },
 ];
 
@@ -59,15 +58,6 @@ export const route: { place: string; km: number; ad: AdId; note: string; peeps: 
   { place: "Singur", km: 65, ad: "grillguard", note: "Flat fields, big sky, nothing else to look at.", peeps: ["standing-07"] },
   { place: "Gurap", km: 45, ad: "stainless", note: "Golden hour. Stainless was made for it.", peeps: ["standing-26", "standing-00"] },
   { place: "Saktigarh", km: 12, ad: "chhat-hand", note: "Everyone stops for langcha. Nobody misses your ad.", peeps: ["standing-14", "standing-23", "standing-10"] },
-];
-
-// A script idea for HMB Chhat, drawn with the same crowd as the hero.
-export const film: { title: string; caption: string }[] = [
-  { title: "Baarish", caption: "Midnight, peak monsoon. Every light in the lane is on. Except one." },
-  { title: "Tup, tup, tup", caption: "Inside, whole families are running relay races with buckets." },
-  { title: "Kharaate", caption: "Under the red roof, the only sound is snoring." },
-  { title: "Ding dong", caption: "The neighbours have had enough. “Bhai, aapko tension nahi hoti?”" },
-  { title: "Packshot", caption: "Jab chhat ho HMB ki, to tension kis baat ki?" },
 ];
 
 export const biodata: { label: string; hmb: string; bright: string }[] = [

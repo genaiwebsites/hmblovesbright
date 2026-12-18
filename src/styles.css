@@ -253,51 +253,6 @@
   to { transform: translate(90px, -150px) scale(2.4); opacity: 0; }
 }
 
-/* ---------- The film ---------- */
-.fs-in { animation: fs-in 0.35s linear both; }
-@keyframes fs-in { from { filter: brightness(2.6) saturate(0); transform: scaleY(0.94); } to { filter: none; transform: none; } }
-.fs-rain { animation: fs-rain 0.5s linear infinite; animation-delay: var(--d); }
-@keyframes fs-rain { from { transform: translate(36px, -120px); } to { transform: translate(-36px, 120px); } }
-.fs-flash { animation: fs-flash 5s linear both; }
-@keyframes fs-flash { 0%, 38%, 46%, 100% { opacity: 0; } 41% { opacity: 0.5; } }
-.fs-flicker { animation: fs-flicker 2.4s steps(1) infinite; animation-delay: var(--d); }
-@keyframes fs-flicker { 0%, 50%, 100% { opacity: 1; } 47% { opacity: 0.35; } }
-.fs-drip { animation: fs-drip 0.9s cubic-bezier(0.5, 0, 0.9, 0.6) infinite; animation-delay: var(--d); }
-@keyframes fs-drip { from { transform: translateY(-60px); } to { transform: translateY(90px); } }
-.fs-runA { animation: fs-runA 2.5s linear infinite alternate; animation-delay: var(--d, 0s); }
-@keyframes fs-runA {
-  0% { transform: translate(-60px, 0); }
-  25% { transform: translate(70px, -16px); }
-  50% { transform: translate(200px, 0); }
-  75% { transform: translate(330px, -16px); }
-  100% { transform: translate(460px, 0); }
-}
-.fs-runB { animation: fs-runB 2.1s linear infinite alternate; }
-@keyframes fs-runB {
-  0% { transform: translate(160px, 0); }
-  25% { transform: translate(30px, -14px); }
-  50% { transform: translate(-110px, 0); }
-  75% { transform: translate(-250px, -14px); }
-  100% { transform: translate(-390px, 0); }
-}
-.fs-splash { animation: fs-splash 0.5s steps(2) infinite; animation-delay: var(--d, 0s); }
-@keyframes fs-splash { from { opacity: 1; } to { opacity: 0; } }
-.fs-breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: fs-breathe 2.5s ease-in-out infinite alternate; }
-@keyframes fs-breathe { to { transform: scaleY(1.14); } }
-.fs-z { animation: fs-z 2.5s linear infinite; animation-delay: var(--d); }
-@keyframes fs-z {
-  0% { transform: translate(-30px, 34px); opacity: 0; }
-  25%, 75% { opacity: 1; }
-  100% { transform: translate(44px, -40px); opacity: 0; }
-}
-.fs-hop { animation: fs-hop 0.5s ease-out infinite alternate; }
-@keyframes fs-hop { to { transform: translateY(-12px); } }
-.fs-ring { animation: fs-splash 0.4s steps(2) infinite; }
-.fs-push { transform-origin: 40% 45%; animation: fs-push 5s var(--ease-out-expo) both; }
-@keyframes fs-push { from { transform: scale(1.5); } }
-.fs-still * { animation: none !important; }
-.fs-paused :is(.fs-in, .fs-in *) { animation-play-state: paused; }
-
 /* ---------- The match ---------- */
 .match-side { display: grid; align-content: start; }
 @media (min-width: 48rem) { .match-side { grid-row: span 7; grid-template-rows: subgrid; } }
@@ -306,7 +261,7 @@
 @keyframes heart { from { transform: translateX(-50%) scale(0.9); } to { transform: translateX(-50%) scale(1.12); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .road-cab, .road-smoke, .haan-heart, [class^="fs-"] { animation: none !important; }
+  .road-cab, .road-smoke, .haan-heart { animation: none !important; }
 }
 
 /* Without JavaScript nothing can drive the pinned scenes, so they sit still and the road scrolls by hand. */

@@ -10,7 +10,7 @@ const at = (page: Page, sel: string, f: number) =>
     [sel, f] as const
   );
 
-const sections = ["#top", "#red", "#front-page", "#road", "#film", "#match", "#haan", "footer"];
+const sections = ["#top", "#red", "#front-page", "#road", "#match", "#haan", "footer"];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("bright-intro", "1"));
@@ -111,18 +111,6 @@ test("phone: tapping a headline brings the pile back and shows that paper", asyn
   await page.close();
 });
 
-test("the film plays on its own, pauses, and jumps to a frame", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator("#film ol").evaluate((e) => e.scrollIntoView({ block: "end", behavior: "instant" }));
-  const now = page.locator("#film [aria-current]");
-  await expect(now).toHaveAccessibleName("Frame 1: Baarish");
-  await expect(now).toHaveAccessibleName("Frame 2: Tup, tup, tup", { timeout: 8000 });
-  await page.getByRole("button", { name: "Pause the film" }).click();
-  await page.getByRole("button", { name: "Frame 4: Ding dong" }).click();
-  await page.waitForTimeout(5500);
-  await expect(now).toHaveAccessibleName("Frame 4: Ding dong");
-});
-
 test("Haan prints the headline", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await at(page, "#haan", 0);
@@ -153,7 +141,6 @@ test("reduced motion: all the content, none of the pinning", async ({ browser })
   await page.goto("/", { waitUntil: "networkidle" });
   const heights = await page.evaluate(() => ["#red", "#road"].map((s) => document.querySelector(s)!.getBoundingClientRect().height / innerHeight));
   heights.forEach((h) => expect(h).toBeLessThan(1.2));
-  await expect(page.getByRole("button", { name: "Play the film" })).toBeVisible();
   // The road is a strip you scroll sideways yourself.
   const road = page.locator(".road-stage");
   await road.scrollIntoViewIfNeeded();
@@ -165,7 +152,7 @@ test("reduced motion: all the content, none of the pinning", async ({ browser })
 test("without JavaScript the pitch can still be read", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/");
-  for (const name of ["Every HMB logo has one touch of red.", "Good morning, front page.", "Kolkata to Burdwan.", "Then it’s nine o’clock.", "Biodata exchanged. Families approve.", "Rishta pakka?"])
+  for (const name of ["Every HMB logo has one touch of red.", "Good morning, front page.", "Kolkata to Burdwan.", "Biodata exchanged. Families approve.", "Rishta pakka?"])
     await expect(page.getByRole("heading", { name })).toBeVisible();
   await page.close();
 });

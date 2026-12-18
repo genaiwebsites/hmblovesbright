@@ -12,7 +12,6 @@ makes strong things famous, so give Bright the newspaper, billboard and TV work.
 | The idea | `Manifesto.tsx` | Why advertise to families, not only fabricators. |
 | Front page | `FrontPage.tsx` | Four newspaper ads, thrown on a pile. Click the top one for the flat artwork. |
 | Road | `Road.tsx` | Kolkata to Burdwan by cab, past four HMB hoardings, from day to night. |
-| Film | `Film.tsx`, `FilmScenes.tsx` | A 25-second TV spot as an animated storyboard. |
 | Match | `Match.tsx`, `Clients.tsx` | Two biodatas, side by side. |
 | Haan | `Haan.tsx` | The question. |
 

@@ -8,7 +8,7 @@ import { scrollToHash } from "../lib/smooth";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** The two logos side by side, four chapters and the one thing we are asking for. */
+/** The two logos side by side, three chapters and the one thing we are asking for. */
 export function Nav() {
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);

@@ -114,7 +114,7 @@ function BrightTimes({ yes }: { yes: boolean }) {
       </div>
       <p className="mt-4 columns-2 gap-5 text-[clamp(0.875rem,1.05vw,1rem)] leading-[1.4]">
         {yes
-          ? "In a move that surprised nobody who had seen the front page, the highway or the nine o’clock ad break, two Kolkata families made it official. “HMB, meet Bright,” said a relative, still crying. Mithai has been ordered in tonnes."
+          ? "In a move that surprised nobody who had seen the front page or the highway, two Kolkata families made it official. “HMB, meet Bright,” said a relative, still crying. Mithai has been ordered in tonnes."
           : "The whole paan shop is waiting for one word. The printing press is warm, the mithai shop is on standby and the headline has a gap in it. Story developing. Press Haan to print."}
       </p>
     </article>
