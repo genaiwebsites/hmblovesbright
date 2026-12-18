@@ -3,6 +3,7 @@ import { motion, useInView, useMotionValueEvent, useScroll, useTransform } from 
 import { route } from "../content";
 import { asset } from "../lib/media";
 import { HmbMark } from "./HmbMark";
+import { HOWRAH_RATIO, HowrahBridge } from "./HowrahBridge";
 import { Logo } from "./Logo";
 
 /** n units of a scene that is always 900 units tall. */
@@ -102,16 +103,6 @@ const Milestone = ({ km }: { km: number }) => (
   </div>
 );
 
-/** Howrah Bridge, drawn as a flat silhouette. */
-const Bridge = () => (
-  <svg viewBox="0 0 1000 330" className="size-full overflow-visible" fill="none" stroke="currentColor" aria-hidden>
-    <path d="M0 250C110 235 190 150 235 20h22c40 120 130 160 243 160s203-40 243-160h22c45 130 125 215 235 230" strokeWidth="11" />
-    <path d="M0 262h1000" strokeWidth="13" />
-    <path d="M235 20v310M257 20v310M743 20v310M765 20v310" strokeWidth="8" />
-    <path d="M60 244v18M110 226v36M160 190v72M200 130v132M300 112v150M350 148v114M400 168v94M450 178v84M500 180v82M550 178v84M600 168v94M650 148v114M700 112v150M800 130v132M840 190v72M890 226v36M940 244v18M110 226l50 36M160 190l40 72M200 130l35 132M300 112l-43 150M350 148l-50 114M400 168l-50 94M600 168l50 94M650 148l50 114M700 112l43 150M800 130l-35 132M840 190l-40 72M890 226l-50 36" strokeWidth="4" />
-  </svg>
-);
-
 const Palm = ({ x, h }: { x: string; h: number }) => (
   <svg viewBox="0 0 120 220" className="absolute bottom-0 w-auto overflow-visible" style={{ left: x, height: u(h) }} fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden>
     <path d="M58 220c4-60-2-110 4-160" strokeWidth="8" />
@@ -187,6 +178,7 @@ export function Road() {
           "--bw": "min(calc(var(--u) * 740), 84vw)",
           "--gap": "calc(var(--bw) + var(--u) * 420)",
           "--post": "calc(var(--u) * 196 + max(0px, (740 * var(--u) - 84vw) * 0.45))",
+          "--bridge": "min(calc(var(--u) * 1640), 250vw)",
           "--cab": "min(calc(var(--u) * 290), 50vw)",
         })}
       >
@@ -195,13 +187,15 @@ export function Road() {
         <motion.div aria-hidden className="road-stars absolute inset-0 will-change-[opacity] motion-reduce:hidden" style={{ opacity: stars }} />
 
         {/* Far away: the bridge, then coconut palms all the way to Burdwan. */}
-        <motion.div aria-hidden className="absolute left-0 w-[260vw] text-ink/20 will-change-transform motion-reduce:!transform-none motion-reduce:will-change-auto" style={{ bottom: u(GROUND), height: u(400), x: far }}>
-          <div className="absolute bottom-0 left-[16vw]" style={{ width: u(1060), height: u(350) }}>
-            <Bridge />
+        <motion.div aria-hidden className="absolute left-0 w-[260vw] text-ink will-change-transform motion-reduce:!transform-none motion-reduce:will-change-auto" style={{ bottom: u(GROUND), height: u(400), x: far }}>
+          <div className="absolute bottom-0 left-[1vw] opacity-40" style={{ width: "var(--bridge)", aspectRatio: HOWRAH_RATIO }}>
+            <HowrahBridge />
           </div>
-          {[112, 119, 131, 150, 156, 171, 188, 194, 209, 228, 236, 249].map((v, i) => (
-            <Palm key={v} x={`${v}vw`} h={170 + ((i * 47) % 110)} />
-          ))}
+          <div className="absolute bottom-0 opacity-20" style={{ left: "calc(1vw + var(--bridge))" }}>
+            {[4, 11, 23, 42, 48, 63, 80, 86, 101, 120, 128, 141].map((v, i) => (
+              <Palm key={v} x={`${v}vw`} h={170 + ((i * 47) % 110)} />
+            ))}
+          </div>
         </motion.div>
 
         <motion.div ref={world} className="absolute inset-y-0 left-0 will-change-transform motion-reduce:!transform-none motion-reduce:will-change-auto" style={{ x, width: `calc(${X0} + 4 * var(--gap) + 100vw)` }}>
