@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Production and build outputs
+dist/
+dist-ssr/
+.astro/
+
+# Environment files
+.env
+.env.production
+.env.local
+*.env
+
+# Playwright & test artifacts
+tests/diff/
+tests/protection-preview/
+test-results/
+playwright-report/
+
+# Archives & raw binary bundles
+*.zip
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
