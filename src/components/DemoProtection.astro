@@ -1,8 +1,9 @@
 ---
 // Demo Protection: Subtle pulsating watermark & capture deterrents for horizonwebcorp.com
+const SHOW_WATERMARK = false;
 ---
 
-<div id="hwc-watermark-overlay" class="demo-watermark-layer" aria-hidden="true"></div>
+{SHOW_WATERMARK && <div id="hwc-watermark-overlay" class="demo-watermark-layer" aria-hidden="true"></div>}
 
 <style is:inline>
   .demo-watermark-layer {
@@ -130,7 +131,8 @@
     }, { capture: true });
 
     // 3. Self-healing DOM guardian: re-adds/unhides watermark if client tries to remove or hide it in Elements inspector
-    if (typeof MutationObserver !== "undefined") {
+    const initialWatermark = document.getElementById(WATERMARK_ID);
+    if (initialWatermark && typeof MutationObserver !== "undefined") {
       // Watches only the watermark and its parent, so the page's own animations never wake it up.
       const options = { attributes: true, attributeFilter: ["style", "class", "id"] };
       const observer = new MutationObserver(function () {
@@ -139,13 +141,13 @@
           if (wm) wm.remove();
           ensureWatermark();
           wm = document.getElementById(WATERMARK_ID);
-          observer.observe(wm, options);
+          if (wm) observer.observe(wm, options);
         } else if (wm.style.display === "none" || wm.style.visibility === "hidden" || wm.style.opacity === "0") {
           wm.removeAttribute("style");
         }
       });
       observer.observe(document.body, { childList: true });
-      observer.observe(document.getElementById(WATERMARK_ID), options);
+      observer.observe(initialWatermark, options);
     }
   })();
 </script>
