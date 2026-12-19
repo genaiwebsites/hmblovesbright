@@ -4,7 +4,9 @@ import { route } from "../content";
 import { asset } from "../lib/media";
 import { HmbMark } from "./HmbMark";
 import { HOWRAH_RATIO, HowrahBridge } from "./HowrahBridge";
+import { KolkataTaxi } from "./KolkataTaxi";
 import { Logo } from "./Logo";
+import { CountrysideTrees } from "./RoadTrees";
 
 /** n units of a scene that is always 900 units tall. */
 const u = (n: number) => `calc(var(--u) * ${n})`;
@@ -14,38 +16,6 @@ const css = (o: Record<string, string | number>) => o as React.CSSProperties;
 const X0 = "calc(100vw + var(--u) * 40)";
 const at = (i: number) => `calc(${X0} + ${i} * var(--gap))`;
 const GROUND = 150;
-
-/** Kolkata's yellow cab, with a delivery of pipes tied to the roof. */
-function Taxi({ wheel }: { wheel: (el: SVGGElement | null, i: number) => void }) {
-  return (
-    <svg viewBox="0 0 320 150" className="size-full overflow-visible" aria-hidden>
-      <g stroke="#121110" strokeWidth="3" strokeLinejoin="round">
-        {[0, 1, 2].map((i) => (
-          <g key={i}>
-            <rect x={62 - i * 6} y={22 - i * 9} width={208 + i * 4} height="9" fill={["#b9bec4", "#d9dde1", "#eef0f2"][i]} />
-          </g>
-        ))}
-        <path d="M108 8v26M216 8v26" strokeWidth="4" stroke="#ef6c1f" />
-        <path d="M14 112c-5-18 0-34 26-38l44-7c14-22 30-32 60-32h36c28 0 42 12 56 32l34 5c24 4 34 16 32 40z" fill="#fbe80f" />
-        <path d="M100 68c10-15 22-22 42-22h8v22zM160 46h20c18 0 30 8 40 22h-60z" fill="#fff" />
-        <path d="M14 94h288" stroke="#2c3b95" strokeWidth="9" />
-        <path d="M155 46v66M96 70v42M226 70v42" fill="none" strokeWidth="2" />
-        <path d="M6 112h304" strokeWidth="6" strokeLinecap="round" />
-      </g>
-      <circle cx="294" cy="84" r="6" fill="#fff6d6" stroke="#121110" strokeWidth="2.5" />
-      <rect x="10" y="80" width="7" height="10" rx="2" fill="#ed2323" />
-      {[70, 252].map((x, i) => (
-        <g key={x} transform={`translate(${x} 116)`}>
-          <g ref={(el) => wheel(el, i)}>
-            <circle r="23" fill="#121110" />
-            <circle r="11" fill="#f4f2ec" />
-            <path d="M-11 0h22M0-11v22" stroke="#121110" strokeWidth="3" />
-          </g>
-        </g>
-      ))}
-    </svg>
-  );
-}
 
 function Board({ r, i, lamps }: { r: (typeof route)[number]; i: number; lamps: boolean }) {
   return (
@@ -101,13 +71,6 @@ const Milestone = ({ km }: { km: number }) => (
     <span className="mt-[8%] font-semibold leading-none" style={{ fontSize: u(17) }}>Burdwan</span>
     <span className="display font-[900] leading-none" style={{ fontSize: u(30) }}>{km}</span>
   </div>
-);
-
-const Palm = ({ x, h }: { x: string; h: number }) => (
-  <svg viewBox="0 0 120 220" className="absolute bottom-0 w-auto overflow-visible" style={{ left: x, height: u(h) }} fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden>
-    <path d="M58 220c4-60-2-110 4-160" strokeWidth="8" />
-    <path d="M62 60C40 34 18 36 4 56M62 60C50 22 28 8 8 14M62 60c0-36 12-52 34-56M62 60c16-24 38-26 54-8M62 60c22-6 40 6 48 28M62 60C44 56 26 68 18 92" strokeWidth="9" />
-  </svg>
 );
 
 const Plant = () => (
@@ -191,10 +154,8 @@ export function Road() {
           <div className="absolute bottom-0 left-[1vw] opacity-40" style={{ width: "var(--bridge)", aspectRatio: HOWRAH_RATIO }}>
             <HowrahBridge />
           </div>
-          <div className="absolute bottom-0 opacity-20" style={{ left: "calc(1vw + var(--bridge))" }}>
-            {[4, 11, 23, 42, 48, 63, 80, 86, 101, 120, 128, 141].map((v, i) => (
-              <Palm key={v} x={`${v}vw`} h={170 + ((i * 47) % 110)} />
-            ))}
+          <div className="absolute inset-y-0" style={{ left: "calc(1vw + var(--bridge))" }}>
+            <CountrysideTrees />
           </div>
         </motion.div>
 
@@ -239,8 +200,8 @@ export function Road() {
         </motion.div>
 
         <div aria-hidden className="road-cab absolute left-[7vw] motion-reduce:hidden" style={{ bottom: u(58), width: "var(--cab)", aspectRatio: "320 / 150" }}>
-          <motion.span className="absolute left-[92%] top-[34%] h-[70%] w-[150%] bg-[linear-gradient(90deg,rgb(255_244_200/0.75),transparent)] [clip-path:polygon(0_30%,100%_0,100%_100%,0_45%)]" style={{ opacity: headlights }} />
-          <Taxi wheel={(el, i) => (wheels.current[i] = el)} />
+          <motion.span className="absolute left-[93.75%] top-[34%] h-[70%] w-[150%] bg-[linear-gradient(90deg,rgb(255_244_200/0.75),transparent)] [clip-path:polygon(0_25%,100%_0,100%_100%,0_38%)]" style={{ opacity: headlights }} />
+          <KolkataTaxi wheel={(el, i) => (wheels.current[i] = el)} />
         </div>
       </div>
     </section>

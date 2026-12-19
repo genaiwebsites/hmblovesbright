@@ -142,7 +142,7 @@
   }
   .logo-tile:hover img { transform: scale(1.07); }
 
-  /* Preloader: only exists for the first view of a session. */
+  /* Preloader: plays on every page load unless reduced motion is preferred. */
   .preloader { display: none; }
   .intro .preloader {
     display: grid;

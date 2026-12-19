@@ -31,12 +31,9 @@ import DemoProtection from "../components/DemoProtection.astro";
     <script is:inline>
       (function (d) {
         d.classList.add("js");
-        try {
-          if (!sessionStorage.getItem("bright-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            d.classList.add("intro");
-            sessionStorage.setItem("bright-intro", "1");
-          }
-        } catch (e) {}
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          d.classList.add("intro");
+        }
       })(document.documentElement);
     </script>
   </head>

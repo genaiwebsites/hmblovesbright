@@ -1,7 +1,7 @@
 import { PreloaderLogo } from "./Logo";
 import { HmbMark } from "./HmbMark";
 
-/** First visit only (see the inline script in Base.astro). HMB lands like steel, Bright rises to meet it. Pure CSS, removes itself. */
+/** Plays on page load (see the inline script in Base.astro). HMB lands like steel, Bright rises to meet it. Pure CSS, removes itself. */
 export function Preloader() {
   return (
     <div className="preloader pointer-events-none fixed inset-0 z-[100] place-items-center bg-hmb" aria-hidden>

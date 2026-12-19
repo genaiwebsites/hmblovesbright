@@ -12,8 +12,13 @@ const at = (page: Page, sel: string, f: number) =>
 
 const sections = ["#top", "#red", "#front-page", "#road", "#match", "#haan", "footer"];
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("bright-intro", "1"));
+test("preloader appears on initial load and on every reload", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).toHaveClass(/intro/);
+  await expect(page.locator(".preloader")).toHaveCSS("display", "grid");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).toHaveClass(/intro/);
+  await expect(page.locator(".preloader")).toHaveCSS("display", "grid");
 });
 
 for (const [name, width, height] of [
