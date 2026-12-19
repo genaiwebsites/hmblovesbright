@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { asset } from "../lib/media";
 import { Logo } from "./Logo";
 
@@ -10,14 +9,14 @@ const HOLD = 5200;
 const SETTLE = FLIP + (SLATS - 1) * STAGGER + 80;
 const LAMPS = [0.13, 0.38, 0.62, 0.87];
 
-type Slide = { label: string; client: string; what: string; img?: string };
+type Slide = { label: string; img?: string };
 
 const slides: Slide[] = [
-  { label: "Dear HMB, look up", client: "Dear HMB", what: "this one is yours" },
-  { label: "HMB Chhat: Jab chhat ho HMB ki, to tension kis baat ki?", client: "HMB Chhat", what: "roofing", img: "hmb/board-chhat-giant.webp" },
-  { label: "HMB GrillGuard: Jahan khidki, wahan GrillGuard", client: "HMB GrillGuard", what: "grills and gates", img: "hmb/board-grillguard.webp" },
-  { label: "HMB Stainless: Ghar ki shaan, HMB ke saath", client: "HMB Stainless", what: "pipes and railings", img: "hmb/board-stainless.webp" },
-  { label: "HMB Chhat: Jab chhat ho HMB ki, to tension kis baat ki?", client: "HMB Chhat", what: "roofing", img: "hmb/board-chhat-hand.webp" },
+  { label: "Dear HMB, look up" },
+  { label: "HMB Chhat: Jab chhat ho HMB ki, to tension kis baat ki?", img: "hmb/board-chhat-giant.webp" },
+  { label: "HMB GrillGuard: Jahan khidki, wahan GrillGuard", img: "hmb/board-grillguard.webp" },
+  { label: "HMB Stainless: Ghar ki shaan, HMB ke saath", img: "hmb/board-stainless.webp" },
+  { label: "HMB Chhat: Jab chhat ho HMB ki, to tension kis baat ki?", img: "hmb/board-chhat-hand.webp" },
 ];
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
@@ -72,13 +71,11 @@ export function Billboard({ className = "" }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLDivElement>(null);
   const visible = useRef(true);
-  const [live, setLive] = useState(true); // on screen
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
     const io = new IntersectionObserver(([e]) => {
       visible.current = e.isIntersecting;
-      setLive(e.isIntersecting);
     });
     if (root.current) io.observe(root.current);
     return () => io.disconnect();
@@ -243,8 +240,7 @@ export function Billboard({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      {/* Two clean steel posts down to the street, one tie between them, and
-          the "now showing" plate hanging from the catwalk. */}
+      {/* Two clean steel posts down to the street and one tie between them. */}
       <div className="relative flex-1">
         {[24, 76].map((x) => (
           <span
@@ -255,60 +251,6 @@ export function Billboard({ className = "" }: { className?: string }) {
           />
         ))}
         <span aria-hidden className="absolute inset-x-[24%] top-[34%] h-[3px] bg-ink" />
-
-        <div className="absolute left-1/2 top-0 w-[46%] -translate-x-1/2">
-          <div aria-hidden className="mx-auto flex w-[64%] justify-between">
-            <span className="h-3 w-px bg-ink" />
-            <span className="h-3 w-px bg-ink" />
-          </div>
-          <div className="flex items-center gap-2 rounded-[9px] border border-ink/15 bg-paper-3 py-1.5 pl-2.5 pr-1.5 text-[0.6875rem] shadow-[0_10px_24px_-14px_rgb(18_17_16/0.45)]">
-            <span className="relative grid size-2 shrink-0 place-items-center">
-              <span className={`absolute size-2 rounded-full bg-red ${paused || !live ? "" : "animate-ping opacity-50"}`} />
-              <span className="size-1.5 rounded-full bg-red" />
-            </span>
-            <span className="relative h-4 min-w-0 flex-1 overflow-hidden" aria-live="polite">
-              <AnimatePresence initial={false} mode="popLayout">
-                <motion.span
-                  key={cur}
-                  className="absolute inset-0 truncate font-medium leading-4 text-ink"
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {slides[cur].client} <span className="font-normal text-ink-2">{slides[cur].what}</span>
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              className="relative grid size-6 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
-              aria-label={paused ? "Play billboard" : "Pause billboard"}
-            >
-              <svg viewBox="0 0 24 24" className="absolute inset-0 size-full -rotate-90" aria-hidden>
-                <circle cx="12" cy="12" r="10.5" fill="none" stroke="var(--color-line)" strokeWidth="1.5" />
-                <circle
-                  key={`${k}-${paused}`}
-                  cx="12"
-                  cy="12"
-                  r="10.5"
-                  fill="none"
-                  stroke="var(--color-ink)"
-                  strokeWidth="1.5"
-                  pathLength={1}
-                  strokeDasharray="1"
-                  style={{ strokeDashoffset: paused ? 1 : undefined, animation: paused ? undefined : `bb-ring ${HOLD}ms steps(48) both`, animationPlayState: live ? "running" : "paused" }}
-                />
-              </svg>
-              {paused ? (
-                <svg width="7" height="8" viewBox="0 0 10 12" aria-hidden><path d="M0 0l10 6-10 6z" fill="currentColor" /></svg>
-              ) : (
-                <svg width="7" height="8" viewBox="0 0 10 12" aria-hidden><path d="M0 0h3v12H0zM7 0h3v12H7z" fill="currentColor" /></svg>
-              )}
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

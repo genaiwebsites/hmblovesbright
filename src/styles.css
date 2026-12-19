@@ -229,11 +229,6 @@
 @keyframes pennant { from { transform: skewY(-8deg) scaleX(0.92); } to { transform: skewY(6deg) scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .pennant { animation: none; } }
 
-@keyframes bb-ring {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-
 /* ---------- The road ---------- */
 .road-stars {
   background-image:

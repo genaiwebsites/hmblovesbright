@@ -213,24 +213,37 @@ export function Footer() {
         <div className="mt-6">
           <Cyclist />
         </div>
-        <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-5 border-t border-ink pt-6 text-[0.875rem] text-ink-2">
+        <div className="flex flex-col items-start justify-between gap-x-10 gap-y-5 border-t border-ink pt-6 text-[0.875rem] text-ink-2 md:flex-row">
           <p className="max-w-[46rem]">
             Made by Bright Advertising for HMB Group. Everything here is concept work for this pitch, and none of it has been
             published. HMB names and logos belong to HMB Ispat Pvt. Ltd.
           </p>
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToHash("#top");
-            }}
-            className="group inline-flex items-center gap-2 text-ink"
-          >
-            <span className="roll"><span>Back to top</span><span aria-hidden>Back to top</span></span>
-            <span className="grid size-8 place-items-center rounded-full bg-ink text-paper" aria-hidden>
-              <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-500 group-hover:-translate-y-0.5" fill="none"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" strokeWidth="1.6" /></svg>
-            </span>
-          </a>
+          <div className="flex shrink-0 flex-col items-start gap-2.5 md:items-end">
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToHash("#top");
+              }}
+              className="group inline-flex items-center gap-2 text-ink"
+            >
+              <span className="roll"><span>Back to top</span><span aria-hidden>Back to top</span></span>
+              <span className="grid size-8 place-items-center rounded-full bg-ink text-paper" aria-hidden>
+                <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-500 group-hover:-translate-y-0.5" fill="none"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" strokeWidth="1.6" /></svg>
+              </span>
+            </a>
+            <p className="text-[0.72rem] text-ink-3/60">
+              Curated by{" "}
+              <a
+                href="https://www.horizonwebcorp.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-ink-3/30 underline-offset-2 transition-colors hover:text-ink-2 hover:decoration-ink-2/60 focus-visible:text-ink-2"
+              >
+                HorizonWebCorp
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

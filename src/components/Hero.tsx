@@ -1,7 +1,6 @@
 import { Billboard } from "./Billboard";
 import { Crowd } from "./Crowd";
 import { Button } from "./Button";
-import { scrollToHash } from "../lib/smooth";
 
 const v = (o: Record<string, string | number>) => o as React.CSSProperties;
 
@@ -32,21 +31,8 @@ export function Hero() {
               You make the steel that homes lean on. We make the ads that people look up at. So we went ahead
               and made you a few.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-[min(2rem,3svh)]">
+            <div className="mt-6 md:mt-[min(2rem,3svh)]">
               <Button href="#front-page" size="lg">See your campaign</Button>
-              <a
-                href="#haan"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToHash("#haan");
-                }}
-                className="group inline-flex items-center text-[0.95rem] font-medium"
-              >
-                <span className="roll">
-                  <span>Skip to the proposal</span>
-                  <span aria-hidden>Skip to the proposal</span>
-                </span>
-              </a>
             </div>
           </div>
         </div>

@@ -36,22 +36,51 @@
   }
 
   /* Anti-print deterrent: hides layout and displays confidentiality notice */
+  @page {
+    margin: 0;
+  }
   @media print {
+    html {
+      background: #f4f2ec !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      box-sizing: border-box;
+    }
     body {
       display: none !important;
     }
-    html::after {
-      content: "CONFIDENTIAL CLIENT PREVIEW · HORIZONWEBCORP.COM · DO NOT DISTRIBUTE OR REPRODUCE";
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
+    html::before {
+      content: "Confidential client preview.";
+      display: block;
+      max-width: 34rem;
+      padding-top: 1.4rem;
+      margin-bottom: 1rem;
+      border-top: 3px solid #ff1616;
+      font-family: "Cabinet Grotesk", "Switzer", ui-sans-serif, system-ui, sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
       color: #121110;
       text-align: center;
-      padding: 2rem;
+    }
+    html::after {
+      content: "This interactive pitch is shared strictly for on-screen review.\APrinting, PDF export, and offline copies are disabled.\A\Ahorizonwebcorp.com";
+      display: block;
+      max-width: 28rem;
+      white-space: pre-line;
+      font-family: "Switzer", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #55514b;
+      text-align: center;
     }
   }
 
