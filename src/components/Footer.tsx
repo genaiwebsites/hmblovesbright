@@ -157,7 +157,7 @@ function BigLogo() {
 
   return (
     <div ref={ref} className="relative w-[84%] md:w-[86%]" style={{ aspectRatio: `${VB.w} / ${VB.h}` }}>
-      <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} className="absolute inset-0 size-full overflow-visible" role="img" aria-label="Bright">
+      <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} className="absolute inset-0 size-full overflow-visible" role="img" aria-label="Bright" fillRule="evenodd">
         <defs>
           <clipPath id="footer-logo-clip">
             <rect x={VB.x - 50} y={-400} width={VB.w + 100} height={VB.y + VB.h + 400} />

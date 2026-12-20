@@ -8,7 +8,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 /** Static wordmark, used where nothing should move. */
 export function Logo({ className, title = "Bright" }: { className?: string; title?: string }) {
   return (
-    <svg viewBox={VB} className={className} role="img" aria-label={title}>
+    <svg viewBox={VB} className={className} role="img" aria-label={title} fillRule="evenodd">
       {LETTERS.map((l) => (
         <path key={l.ch} d={l.d} fill="currentColor" />
       ))}
@@ -32,6 +32,7 @@ export function NavLogo({ compact, className }: { compact: boolean; className?: 
       aria-label="Bright"
       onPointerEnter={() => setHop((h) => h + 1)}
       overflow="visible"
+      fillRule="evenodd"
     >
       <defs>
         <clipPath id="nav-logo-clip">
@@ -69,7 +70,7 @@ export function NavLogo({ compact, className }: { compact: boolean; className?: 
 /** Logo used by the first-visit preloader: letters rise, the dot drops and bounces (CSS-driven). */
 export function PreloaderLogo({ className }: { className?: string }) {
   return (
-    <svg viewBox={VB} className={className} aria-hidden overflow="visible">
+    <svg viewBox={VB} className={className} aria-hidden overflow="visible" fillRule="evenodd">
       <defs>
         <clipPath id="pl-clip">
           <rect x="440" y="0" width="2400" height="812" />
