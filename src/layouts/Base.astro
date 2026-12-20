@@ -2,6 +2,7 @@
 import "../styles.css";
 import cg800 from "../fonts/cabinet-grotesk-800.woff2?url";
 import DemoProtection from "../components/DemoProtection.astro";
+const ogImage = new URL("/og.jpg", Astro.site);
 ---
 
 <!doctype html>
@@ -23,10 +24,15 @@ import DemoProtection from "../components/DemoProtection.astro";
     <meta property="og:url" content={Astro.site} />
     <meta property="og:title" content="HMB loves Bright" />
     <meta property="og:description" content="HMB, meet Bright. Front pages and billboards, made for HMB Group." />
-    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="2000" />
+    <meta property="og:image:height" content="995" />
+    <meta property="og:image:alt" content="HMB loves Bright — A pitch for HMB Group by Bright Advertising" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HMB loves Bright" />
+    <meta name="twitter:description" content="HMB, meet Bright. Front pages and billboards, made for HMB Group." />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       (function (d) {
