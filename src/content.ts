@@ -61,11 +61,11 @@ export const route: { place: string; km: number; ad: AdId; note: string; peeps: 
 ];
 
 export const biodata: { label: string; hmb: string; bright: string }[] = [
-  { label: "Native place", hmb: "Kolkata. Office in Sector V, plant in Burdwan.", bright: "Kolkata. We can be in your office before the chai is." },
-  { label: "Experience", hmb: "Founded in 2000, on 70 years of steelmaking know-how.", bright: "45+ years in advertising. 1,500+ campaigns." },
-  { label: "Family", hmb: "1,000+ dealers and 50,000+ fabricators.", bright: "210+ active clients, from ITC to LIC." },
-  { label: "Reach", hmb: "12+ states.", bright: "Every newspaper, through our INS accreditation. Our own billboards across Eastern India." },
-  { label: "Talent", hmb: "Four brands under one roof: Chhat, GrillGuard, Stainless and iGrill.", bright: "Creative team, media buying and TV production house under one roof." },
+  { label: "Native place", hmb: "Kolkata. Office in Sector V, plant in Burdwan.", bright: "Kolkata. We can be in your office faster than a BlinkIt order." },
+  { label: "Experience", hmb: "Founded in 2000, on 70 years of steelmaking know-how.", bright: "48 years of making (very) good ads." },
+  { label: "Family", hmb: "1,000+ dealers and 50,000+ fabricators.", bright: "40+ employees, 30+ active clients from Sobisco to ILS Hospitals." },
+  { label: "Reach", hmb: "12+ states.", bright: "Every newspaper in India. Every TV channel in India. (Almost) Every billboard in India." },
+  { label: "Talent", hmb: "Four brands under one roof: Chhat, GrillGuard, Stainless and iGrill.", bright: "Media buying for TV and newspaper. In-house creative team." },
   { label: "Known for", hmb: "Things that last.", bright: "Clients that last. Sobisco has been with us for over 35 years." },
 ];
 

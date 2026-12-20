@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { asset, finePointer } from "../lib/media";
+import { HoardingPreview, TvPreview } from "./ManifestoPreviews";
 
 type Group = "print" | "ooh" | "screen";
 type W = { w: string; g?: Group; after?: string };
@@ -19,10 +20,10 @@ const words: W[] = [
 ];
 const spoken = words.map((w) => w.w + (w.after ?? "")).join(" ");
 
-const previews: Record<Group, { src: string; w: number; h: number }> = {
-  print: { src: "hmb/page-grillguard.webp", w: 880, h: 1350 },
-  ooh: { src: "hmb/board-chhat-giant.webp", w: 1360, h: 765 },
-  screen: { src: "hmb/board-stainless.webp", w: 1360, h: 765 },
+const previews: Record<Group, { src: string; width: number }> = {
+  print: { src: "hmb/page-grillguard.webp", width: 200 },
+  ooh: { src: "hmb/board-chhat-giant.webp", width: 276 },
+  screen: { src: "hmb/board-stainless.webp", width: 280 },
 };
 
 function Word({ t, i, n, p }: { t: W; i: number; n: number; p: MotionValue<number> }) {
@@ -40,11 +41,25 @@ export function Manifesto() {
   const { scrollYProgress } = useScroll({ target: para, offset: ["start 85%", "end 50%"] });
   const [hover, setHover] = useState<{ g: Group; x: number; y: number } | null>(null);
 
+  useEffect(() => {
+    for (const p of Object.values(previews)) {
+      const img = new Image();
+      img.src = asset(p.src);
+    }
+  }, []);
+
   const enter = (g: Group, e: React.PointerEvent<HTMLSpanElement>) => {
     if (!finePointer() || !box.current) return;
     const b = box.current.getBoundingClientRect();
-    const r = e.currentTarget.getBoundingClientRect();
-    setHover({ g, x: r.left - b.left + r.width / 2, y: r.top - b.top });
+    const rects = Array.from(e.currentTarget.getClientRects());
+    const r =
+      rects.find((rc) => e.clientX >= rc.left - 8 && e.clientX <= rc.right + 8 && e.clientY >= rc.top - 8 && e.clientY <= rc.bottom + 8) ??
+      rects[rects.length - 1] ??
+      e.currentTarget.getBoundingClientRect();
+    const half = previews[g].width / 2;
+    const rawX = r.left - b.left + r.width / 2;
+    const x = b.width > previews[g].width + 24 ? Math.max(half + 12, Math.min(b.width - half - 12, rawX)) : rawX;
+    setHover({ g, x, y: r.top - b.top });
   };
 
   // Group consecutive words of the same phrase so each phrase is one target.
@@ -82,7 +97,7 @@ export function Manifesto() {
   }
 
   const pv = hover ? previews[hover.g] : null;
-  const cardW = pv ? (pv.w > pv.h ? 320 : 210) : 0;
+  const cardW = pv ? pv.width : 0;
 
   return (
     <section className="bg-paper py-28 md:py-40" aria-label="The idea">
@@ -108,11 +123,17 @@ export function Manifesto() {
           <motion.figure
             className="origin-bottom"
             initial={{ opacity: 0, scale: 0.7, rotate: -5 }}
-            animate={{ opacity: 1, scale: 1, rotate: 2 }}
-            exit={{ opacity: 0, scale: 0.85, rotate: -3, transition: { duration: 0.2 } }}
-            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+            animate={{ opacity: 1, scale: 1, rotate: hover.g === "print" ? 2 : 1.5 }}
+            exit={{ opacity: 0, scale: 0.85, rotate: -3, transition: { duration: 0.16 } }}
+            transition={{ type: "spring", stiffness: 360, damping: 24, opacity: { duration: 0.16 } }}
           >
-            <img src={asset(pv.src)} alt="" className="block h-auto w-full rounded-[4px] shadow-[0_30px_60px_-24px_rgb(18_17_16/0.5)]" />
+            {hover.g === "ooh" ? (
+              <HoardingPreview src={pv.src} />
+            ) : hover.g === "screen" ? (
+              <TvPreview src={pv.src} />
+            ) : (
+              <img src={asset(pv.src)} alt="" className="block h-auto w-full rounded-[4px] shadow-[0_30px_60px_-24px_rgb(18_17_16/0.5)]" />
+            )}
           </motion.figure>
           </div>
         )}

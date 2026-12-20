@@ -45,10 +45,10 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className={`transition-[background-color,box-shadow] duration-500 ${solid ? "bg-paper/95 shadow-[0_1px_0_var(--color-line)]" : ""}`}>
         <nav className="wrap flex h-16 items-center justify-between md:h-[76px]" aria-label="Primary">
-          <a href="#top" onClick={(e) => go(e, "#top")} className="-m-2 flex items-center gap-3 p-2 md:gap-4" aria-label="HMB and Bright, back to top">
+          <a href="#top" onClick={(e) => go(e, "#top")} className="-m-2 flex items-center gap-3 p-2 md:gap-3.5" aria-label="HMB loves Bright, back to top">
             <HmbMark name="group" className="h-[30px] w-auto md:h-[34px]" />
-            <svg viewBox="0 0 12 12" className="size-2.5 text-ink" aria-hidden>
-              <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.8" />
+            <svg viewBox="0 0 32 30" className="w-3.5 shrink-0 md:w-4" aria-hidden>
+              <path d="M16 29C4 20 1 14 1 9a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 5-3 11-15 20z" fill="var(--color-red)" />
             </svg>
             <NavLogo compact={compact} className="h-[24px] w-auto overflow-visible md:h-[28px]" />
           </a>
@@ -72,7 +72,7 @@ export function Nav() {
             ))}
           </ul>
 
-          <Button href="#haan">Say haan</Button>
+          <Button href="#haan">Say haan!</Button>
         </nav>
       </div>
     </header>

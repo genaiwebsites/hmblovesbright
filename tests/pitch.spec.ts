@@ -50,12 +50,12 @@ test("the red dot visits every logo and comes home", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const said = page.locator("#red [aria-hidden] p");
   for (const [f, text] of [
-    [0, "Ours is the full stop"],
+    [0, "A touch of red. In every logo."],
     [0.27, "On Chhat"],
     [0.44, "On Stainless"],
     [0.6, "On GrillGuard"],
     [0.77, "On iGrill"],
-    [1, "We might be related"],
+    [1, "At Bright, we notice too."],
   ] as const) {
     await at(page, "#red", f);
     await expect(said).toContainText(text);
@@ -157,7 +157,7 @@ test("reduced motion: all the content, none of the pinning", async ({ browser })
 test("without JavaScript the pitch can still be read", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/");
-  for (const name of ["Every HMB logo has one touch of red.", "Good morning, front page.", "Kolkata to Burdwan.", "Biodata exchanged. Families approve.", "Rishta pakka?"])
+  for (const name of ["Someone at HMB made a very deliberate choice.", "Good morning, front page.", "Kolkata to Burdwan.", "Biodata exchanged. Families approve.", "Rishta pakka?"])
     await expect(page.getByRole("heading", { name })).toBeVisible();
   await page.close();
 });

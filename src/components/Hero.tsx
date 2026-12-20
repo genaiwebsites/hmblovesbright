@@ -28,8 +28,11 @@ export function Hero() {
 
           <div className="fade-in mt-6 md:mt-[min(2rem,3svh)]" style={v({ "--d": "380ms" })}>
             <p className="max-w-[34rem] text-lg leading-snug md:text-xl">
-              You make the steel that homes lean on. We make the ads that people look up at. So we went ahead
-              and made you a few.
+              You make the steel that homes lean on.
+              <br />
+              We make the ads that people look up at.
+              <br />
+              So naturally, we put you up there.
             </p>
             <div className="mt-6 md:mt-[min(2rem,3svh)]">
               <Button href="#front-page" size="lg">See your campaign</Button>

@@ -158,8 +158,16 @@
     65% { transform: translateY(4px) rotate(-0.3deg); }
   }
   .intro .preloader .pl-letter { animation: letter-rise 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i) * 70ms + 460ms); }
+  .intro .preloader .pl-heart { animation: heart-pop 0.7s var(--ease-out-expo) 0.85s both; }
   .intro .preloader .pl-dot { animation: dot-drop 1s cubic-bezier(0.3, 0, 0.3, 1) 0.95s both; }
   @keyframes letter-rise { from { transform: translateY(140%); } }
+  @keyframes heart-pop {
+    0% { opacity: 0; transform: scale(0.2); }
+    45% { opacity: 1; transform: scale(1.22); }
+    70% { transform: scale(0.92); }
+    85% { transform: scale(1.06); }
+    100% { opacity: 1; transform: scale(1); }
+  }
   @keyframes preloader-out {
     to { clip-path: inset(0 0 100% 0); visibility: hidden; }
   }

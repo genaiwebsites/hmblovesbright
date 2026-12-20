@@ -26,7 +26,6 @@ function Side({ who, children }: { who: "hmb" | "bright"; children: React.ReactN
  */
 export function Match() {
   const head = useReveal<HTMLDivElement>();
-  const quote = useReveal<HTMLElement>();
   const pair = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: pair, offset: ["start 0.95", "start 0.3"] });
   const left = useTransform(scrollYProgress, [0, 1], ["-34%", "0%"]);
@@ -77,19 +76,6 @@ export function Match() {
             </div>
           </motion.div>
         </div>
-
-        <figure ref={quote} className="mt-24 grid gap-8 md:mt-36 lg:grid-cols-12">
-          <blockquote className="reveal display text-[clamp(1.7rem,3.3vw,3.2rem)] font-[700] leading-[1.06] tracking-[-0.025em] lg:col-span-9">
-            <p>
-              “We have been working with Bright for over 35 years now. We are very happy with the quality of work and would highly
-              recommend them.”
-            </p>
-          </blockquote>
-          <figcaption className="reveal text-[1.0625rem] leading-snug lg:col-span-3 lg:self-end" style={{ "--d": "100ms" } as React.CSSProperties}>
-            <strong className="block font-semibold">Harshil Agarwal</strong>
-            Vice President, Sobisco Biscuits
-          </figcaption>
-        </figure>
       </div>
       <div className="mt-20 border-t border-line bg-paper-3 py-10 md:mt-28 md:py-12">
         <p className="wrap mb-7 text-[1.0625rem]">Ask around. These families know us well.</p>

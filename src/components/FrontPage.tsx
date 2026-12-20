@@ -115,8 +115,8 @@ export function FrontPage() {
               })}
             </ul>
             <p className="mt-8 max-w-[34rem] text-[1.0625rem] leading-relaxed">
-              <strong className="font-semibold">From pitch to print is a short walk.</strong> Bright is accredited with the INS, so we
-              book every newspaper directly: national dailies, regional editions and language papers.
+              <strong className="font-semibold">From pitch to print is a short walk.</strong> Bright is accredited by the Indian
+              Newspaper Society, so we work with every paper directly: national and regional.
             </p>
             <p className="mt-3 text-[0.875rem] text-ink-2">Front pages shown are mock-ups made for this pitch.</p>
           </div>

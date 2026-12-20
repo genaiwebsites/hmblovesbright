@@ -9,12 +9,12 @@ const order = ["chhat", "stainless", "grillguard", "igrill"] as const;
 const scale = { chhat: 0.66, stainless: 0.94, grillguard: 1, igrill: 0.76 };
 
 const captions = [
-  "Ours is the full stop. Watch where it goes.",
+  "A touch of red. In every logo.",
   "On Chhat, it is the roof.",
   "On Stainless, it is the A.",
   "On GrillGuard, it is the shield.",
   "On iGrill, it dots the i.",
-  "And on Bright, it is the full stop. We might be related.",
+  "At Bright, we notice too.\nThe small details others miss are what build brands.",
 ];
 const HOPS = order.length + 1;
 
@@ -85,13 +85,13 @@ export function RedMark() {
         <div className="wrap relative z-10 pt-24 md:pt-[17svh]">
           <div className="min-[900px]:max-w-[44%]">
             <h2 id="red-title" className="display text-[clamp(2.4rem,min(5.2vw,9.5svh),5.25rem)] font-[900] leading-[0.92] tracking-[-0.035em]">
-              Every HMB logo has one touch of red.
+              Someone at HMB made a very deliberate choice.
             </h2>
             <div className="relative mt-5 min-h-[4.5rem] text-[clamp(1.2rem,2vw,1.75rem)] leading-tight text-ink-2 md:mt-7" aria-hidden>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p
                   key={stop}
-                  className="max-w-[24ch]"
+                  className="max-w-[34ch] whitespace-pre-line"
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease } }}
                   exit={{ opacity: 0, y: -10, transition: { duration: 0.15 } }}
